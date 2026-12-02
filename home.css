@@ -154,7 +154,9 @@
 .feature-media { container-type: inline-size; }
 .media-window { border-radius: calc(16 / 1520 * 100cqw); }
 
-.media-frame video {
+.media-frame video,
+.media-frame img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -203,7 +205,7 @@
    panel as its own layer, cut from captures taken on the same screen, so it
    sits exactly where macOS drew it and its frosted glass matches what is
    behind it. Coordinates are fractions of the 1100px square crop:
-   panel 684×846 at (210, 72); scissors centred at (550.5, 33).
+   panel 680×840 at (222, 74); scissors centred at (562, 33).
 
    The panel springs open from the scissors when the card arrives, and the
    scissors toggle it, like the real status item. The scene fades out at the
@@ -236,7 +238,7 @@
 /* The status item's pressed capsule, as macOS draws it while its menu is open. */
 .desk-highlight {
   position: absolute;
-  left: calc(550.5 / 1100 * 100%);
+  left: calc(562 / 1100 * 100%);
   top: calc(33 / 1100 * 100%);
   width: calc(64 / 1100 * 100%);
   height: calc(44 / 1100 * 100%);
@@ -250,7 +252,7 @@
 
 .desk-scissors {
   position: absolute;
-  left: calc(550.5 / 1100 * 100%);
+  left: calc(562 / 1100 * 100%);
   top: calc(33 / 1100 * 100%);
   width: calc(90 / 1100 * 100%);
   height: calc(66 / 1100 * 100%);
@@ -265,9 +267,9 @@
 
 .desk-panel {
   position: absolute;
-  left: calc(210 / 1100 * 100%);
-  top: calc(72 / 1100 * 100%);
-  width: calc(684 / 1100 * 100%);
+  left: calc(222 / 1100 * 100%);
+  top: calc(74 / 1100 * 100%);
+  width: calc(680 / 1100 * 100%);
   /* Grows out of the status item above it: the scissors sit at the panel's
      horizontal centre, just over its top edge. */
   transform-origin: 50% -4%;
