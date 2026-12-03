@@ -5,6 +5,22 @@
     <link>https://snippets.halilbagosi.com/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Snippets 2.0</title>
+      <pubDate>Thu, 03 Dec 2026 11:35:25 GMT</pubDate>
+      <sparkle:version>424</sparkle:version>
+      <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;Redesigned sheets: new, edit, collection and move sheets and the snippet card float over the gallery on a glassy, see-through material&lt;/li&gt;
+&lt;li&gt;Clear Mode: see your desktop, blurred, behind the gallery instead of the color gradient&lt;/li&gt;
+&lt;li&gt;A new look for dropdowns: glass menus that resize smoothly as you pick&lt;/li&gt;
+&lt;li&gt;See-through code previews on gallery cards&lt;/li&gt;
+&lt;li&gt;Fixes: closing a snippet no longer covers the toolbar or the New Snippet button, code opens scrolled to the first column, long collection lists fold behind “view more”, and Settings keeps a fixed size&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/halilbagosi/snippetsPage/releases/download/v2.0/Snippets.dmg" length="21854554" type="application/octet-stream" sparkle:edSignature="eNxykN+BPJmswEc35NLccscbjdmD3NXvXvIDlqvRAFbzJuCry348KjzhJ9h8loWNeQQ0C1eRJDHvsh96KGAtAg==" />
+    </item>
+    <item>
       <title>Snippets 1.4</title>
       <pubDate>Wed, 02 Dec 2026 09:50:24 GMT</pubDate>
       <sparkle:version>403</sparkle:version>
