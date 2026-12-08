@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Share Code Snippets with Claude Code, Codex and Cursor (MCP)</title>
+  <meta name="description" content="Connect your code snippet library to Claude Code, Codex, Copilot, Cursor or Gemini CLI over MCP, so agents can find, use and save your snippets.">
+  <link rel="canonical" href="https://snippets.halilbagosi.com/guides/mcp-code-snippets/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Snippets">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://snippets.halilbagosi.com/guides/mcp-code-snippets/">
+  <meta property="og:title" content="Share Code Snippets with Claude Code, Codex and Cursor (MCP)">
+  <meta property="og:description" content="Connect your code snippet library to Claude Code, Codex, Copilot, Cursor or Gemini CLI over MCP, so agents can find, use and save your snippets.">
+  <meta property="og:image" content="https://snippets.halilbagosi.com/media/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snippets, the free code snippet manager for Mac, showing its gallery of snippets.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Share Code Snippets with Claude Code, Codex and Cursor (MCP)",
+        "description": "Connect your code snippet library to Claude Code, Codex, Copilot, Cursor or Gemini CLI over MCP, so agents can find, use and save your snippets.",
+        "url": "https://snippets.halilbagosi.com/guides/mcp-code-snippets/",
+        "mainEntityOfPage": "https://snippets.halilbagosi.com/guides/mcp-code-snippets/",
+        "inLanguage": "en",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "image": "https://snippets.halilbagosi.com/media/social-card.png",
+        "author": {
+          "@type": "Person",
+          "@id": "https://snippets.halilbagosi.com/#author",
+          "name": "Halil Bagosi",
+          "url": "https://halilbagosi.com",
+          "sameAs": [
+            "https://github.com/halilbagosi"
+          ]
+        },
+        "publisher": {
+          "@id": "https://snippets.halilbagosi.com/#author"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Snippets",
+          "url": "https://snippets.halilbagosi.com/",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "macOS"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Snippets",
+            "item": "https://snippets.halilbagosi.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://snippets.halilbagosi.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Share Code Snippets with Claude Code, Codex and Cursor (MCP)",
+            "item": "https://snippets.halilbagosi.com/guides/mcp-code-snippets/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to keep Snippets open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. If it isn’t running, the agent starts it in the background. Only one copy of Snippets serves agents at a time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work with Claude Desktop, Windsurf or Zed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Add the JSON configuration above wherever that app keeps its MCP servers. Any MCP client that can launch a stdio server works."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Snippets MCP server free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Snippets is free, at home and at work, and the MCP server is part of the app."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="../../icon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../../icon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../style.css?v=919be2d1a1">
+  <script>try{var n=navigator;if(/iPhone|iPad|iPod|Android/i.test(n.userAgent))document.documentElement.dataset.device="mobile"}catch(e){}</script>
+  <script src="../../site.js?v=48091eecfc" defer></script>
+  <script data-goatcounter="https://snippetsapp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+  </div>
+
+  <header class="nav glass">
+    <a class="brand" href="../../"><img class="theme-light" src="../../icon-light-64.png" width="28" height="28" alt=""><img class="theme-dark" src="../../icon-dark-64.png" width="28" height="28" alt="">snippets</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../../#features">features</a>
+      <a href="../../guides/" aria-current="page">guides</a>
+      <a href="../../support/">support</a>
+      <a href="../../privacy/">privacy</a>
+      <a href="../../license/">license</a>
+    </nav>
+    <a class="btn btn-glass btn-sponsor" href="https://github.com/sponsors/halilbagosi" target="_blank" rel="noopener"><svg viewBox="0 -.55 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14.2 6.9 13.2C3 9.7.5 7.4.5 4.6.5 2.4 2.2.7 4.4.7c1.2 0 2.5.6 3.6 1.8C9.1 1.3 10.4.7 11.6.7c2.2 0 3.9 1.7 3.9 3.9 0 2.8-2.5 5.1-6.4 8.6z"/></svg><span>Support Snippets</span></a>
+    <a class="btn btn-primary" href="https://github.com/halilbagosi/snippetsPage/releases/latest/download/Snippets.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="Snippets.dmg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>download</span></a>
+  </header>
+
+  <main class="doc">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow reveal"><a href="../">// guides</a></p>
+      <h1 class="headline reveal">Share your code snippets with Claude Code, Codex and Cursor</h1>
+      <p class="lede reveal">Your AI agent writes the same debounce, the same fetch wrapper and the same
+      shader boilerplate from scratch every time. Snippets is a code snippet manager for Mac with a
+      built-in MCP server, so the agent can use the versions you already trust instead.</p>
+
+      <p>The <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) is the
+      standard way to give an AI agent tools. Snippets serves your library as one: once it’s
+      connected, you can say “use my debounce snippet in the search field” or “save this function as
+      a snippet”, and the agent does it. It works with Claude Code, Codex, GitHub Copilot in VS Code,
+      Cursor, Gemini CLI, Windsurf, Claude Desktop, Zed and any other agent that speaks MCP.</p>
+
+      <h2>1. Turn on agent access</h2>
+      <p>Agent access is off until you turn it on. Open <strong>Settings ▸ Agents</strong> and switch on
+      <strong>Allow Agent Access</strong>. Agents can now read your library. To let them save and
+      update snippets too, also switch on <strong>Allow Agents to Edit</strong>.</p>
+
+      <h2>2. Add Snippets to your agent</h2>
+      <p>Pick your agent under <strong>Copy Setup</strong> and Snippets copies the exact command or
+      configuration. Whatever the agent, the server is the same stdio command: the Snippets binary
+      with <code>--mcp-stdio</code>.</p>
+
+      <h3>Claude Code</h3>
+      <pre><code>claude mcp add --scope user snippets -- '/Applications/Snippets.app/Contents/MacOS/Snippets' --mcp-stdio</code></pre>
+
+      <h3>Codex</h3>
+      <pre><code>codex mcp add snippets -- '/Applications/Snippets.app/Contents/MacOS/Snippets' --mcp-stdio</code></pre>
+
+      <h3>VS Code (GitHub Copilot)</h3>
+      <pre><code>code --add-mcp '{"name":"snippets","command":"/Applications/Snippets.app/Contents/MacOS/Snippets","args":["--mcp-stdio"]}'</code></pre>
+
+      <h3>Cursor, Gemini CLI and everything else</h3>
+      <p>Merge this into the agent’s MCP configuration: <code>~/.cursor/mcp.json</code> for Cursor,
+      <code>~/.gemini/settings.json</code> for Gemini CLI, and so on.</p>
+      <pre><code>{
+  "mcpServers": {
+    "snippets": {
+      "command": "/Applications/Snippets.app/Contents/MacOS/Snippets",
+      "args": ["--mcp-stdio"]
+    }
+  }
+}</code></pre>
+      <p>Snippets doesn’t need to be open. The agent starts it in the background when it first asks
+      for a snippet.</p>
+
+      <h2>3. Ask for your snippets</h2>
+      <p>Talk to the agent normally. A few things that work:</p>
+      <ul>
+        <li>“Use my debounce snippet in <code>SearchField.tsx</code>.”</li>
+        <li>“Which snippets do I have for networking?”</li>
+        <li>“Save this function as a snippet in my Utilities collection.”</li>
+        <li>“Update my Clamp snippet to handle integers.”</li>
+      </ul>
+      <p>When you use a snippet that depends on others (a helper it calls, a type it needs), the
+      agent gets them all, in the right order, ready to paste. In Snippets these links are called
+      connections.</p>
+
+      <h2>What the agent can do</h2>
+      <p>The server offers these MCP tools:</p>
+      <ul>
+        <li><code>find_snippets</code>: search by title, description and language, optionally within one collection.</li>
+        <li><code>list_collections</code>: see how your library is organized.</li>
+        <li><code>get_snippet</code>: read one snippet in full.</li>
+        <li><code>use_snippet</code>: get code ready to paste, with its connected snippets resolved.</li>
+        <li><code>create_snippet</code> and <code>update_snippet</code>: only with
+        <strong>Allow Agents to Edit</strong> on.</li>
+      </ul>
+      <p>Agents that support MCP prompts also get a <strong>save_snippet</strong> prompt:
+      <code>/mcp__snippets__save_snippet</code> in Claude Code, <code>/save_snippet</code> in Gemini
+      CLI. It saves exactly the code you point at, verbatim, with a short title, its language and a
+      one-line description.</p>
+
+      <h2>Safe by default</h2>
+      <ul>
+        <li>There is no delete tool. An agent can never remove a snippet.</li>
+        <li>If an agent changes a snippet’s code, its live preview asks for your approval again
+        before it runs.</li>
+        <li>The agent reaches Snippets through a local socket that only your user account can open.
+        Nothing goes over the network.</li>
+        <li>Snippets itself sends your library nowhere. The snippets an agent reads go wherever that
+        agent sends its context, usually its AI provider.</li>
+      </ul>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Do I need to keep Snippets open?</summary>
+        <p>No. If it isn’t running, the agent starts it in the background. Only one copy of
+        Snippets serves agents at a time.</p>
+      </details>
+      <details>
+        <summary>Does it work with Claude Desktop, Windsurf or Zed?</summary>
+        <p>Yes. Add the JSON configuration above wherever that app keeps its MCP servers. Any MCP
+        client that can launch a stdio server works.</p>
+      </details>
+      <details>
+        <summary>Is the Snippets MCP server free?</summary>
+        <p>Yes. Snippets is free, at home and at work, and the MCP server is part of the app.</p>
+      </details>
+      </div>
+
+      <div class="card glass guide-cta reveal">
+        <h2>Try it in Snippets</h2>
+        <p>Snippets is a free code snippet manager for Mac, with live previews and an MCP server for
+        your AI agents. No account, no tracking.</p>
+        <a class="btn btn-primary" href="https://github.com/halilbagosi/snippetsPage/releases/latest/download/Snippets.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="Snippets.dmg">Download for Mac</a>
+        <span class="muted">free · macOS 26 or later</span>
+      </div>
+
+      <p class="meta reveal">Updated 8 December 2026</p>
+
+      <h2 class="reveal">More guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card glass reveal" href="../../guides/glsl-metal-shader-preview/">
+          <h3>Live GLSL and Metal shader previews</h3>
+          <p>Write a fragment shader, see it run instantly. Snippets previews Shadertoy-style GLSL and Metal shaders on your Mac, with sliders for your uniforms.</p>
+        </a>
+        <a class="guide-card glass reveal" href="../../guides/swiftui-preview-without-xcode-project/">
+          <h3>SwiftUI previews without a project</h3>
+          <p>Run a SwiftUI view, button style or Swift script from a snippet, with no Xcode project: #Preview blocks render as in Xcode, compiled by the Xcode you have.</p>
+        </a>
+        <a class="guide-card glass reveal" href="../../guides/react-component-preview/">
+          <h3>Live React and HTML previews</h3>
+          <p>Keep React components and HTML/CSS snippets in a library that renders them live, with Tailwind built in and a slider for every prop default.</p>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Halil Bagosi</span>
+      <nav aria-label="Footer">
+        <a href="../../guides/">guides</a>
+        <a href="../../support/">support</a>
+        <a href="../../privacy/">privacy</a>
+        <a href="../../license/">license</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

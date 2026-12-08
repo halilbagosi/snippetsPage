@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snippets.halilbagosi.com/sitemap.xml

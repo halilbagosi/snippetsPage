@@ -1,0 +1,28 @@
+# Snippets
+
+> Snippets is a free, native code snippet manager for macOS (macOS 26 or later). It keeps the code you reuse, finds it in a keystroke, live-previews it next to the source, and shares your library with AI agents such as Claude Code, Codex, Copilot and Cursor over MCP. No accounts, no analytics, no tracking in the app.
+
+- Download (DMG): https://github.com/halilbagosi/snippetsPage/releases/latest/download/Snippets.dmg
+- Price: free, for personal and commercial use
+- Developer: Halil Bagosi
+
+## Features
+
+- Live previews: HTML, CSS, JavaScript, TypeScript and React render in a live view; GLSL and Metal shaders run on the GPU; Swift compiles with the Xcode you have installed, and `#Preview` blocks render as in Xcode. Exposed parameters become sliders.
+- AI agents over MCP: agents can find snippets, use them with their helper snippets resolved, and save new ones. Access is off until you turn it on, read-only until you allow edits, and agents can never delete a snippet.
+- Efficiency ratings: rate a snippet with Claude Code or Gemini CLI, get a score, an explanation and suggested fixes you can keep as a new config.
+- Organization: nested collections, favorites, language filters and full-text search across titles, descriptions and code. Images and videos can be attached to snippets. Deleted snippets go to Trash.
+- Menu bar quick copy, and an option to offer to save code you copy in other apps.
+- Shortcuts and Siri actions; import and export as a single `.snippets` file; automatic language detection.
+
+## Pages
+
+- [Home](https://snippets.halilbagosi.com/): what Snippets does, with screenshots
+- [Guides](https://snippets.halilbagosi.com/guides/)
+- [Share code snippets with Claude Code, Codex and Cursor over MCP](https://snippets.halilbagosi.com/guides/mcp-code-snippets/): setup commands for each agent, the MCP tools, permissions
+- [Preview GLSL and Metal shaders live on Mac](https://snippets.halilbagosi.com/guides/glsl-metal-shader-preview/): Shadertoy-style GLSL, fragment-only Metal, uniforms as sliders
+- [Preview SwiftUI code without an Xcode project](https://snippets.halilbagosi.com/guides/swiftui-preview-without-xcode-project/): #Preview blocks, views, button styles, console programs
+- [Live-preview React, HTML and CSS snippets](https://snippets.halilbagosi.com/guides/react-component-preview/): prop defaults as controls, Tailwind, npm packages via esm.sh
+- [Support and FAQ](https://snippets.halilbagosi.com/support/): requirements, previews, Swift, AI agents, backups
+- [Privacy policy](https://snippets.halilbagosi.com/privacy/)
+- [License agreement](https://snippets.halilbagosi.com/license/)

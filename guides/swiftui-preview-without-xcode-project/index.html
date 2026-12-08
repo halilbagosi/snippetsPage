@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Preview SwiftUI Code Without an Xcode Project</title>
+  <meta name="description" content="Run a SwiftUI view, button style or Swift script from a snippet, with no Xcode project: #Preview blocks render as in Xcode, compiled by the Xcode you have.">
+  <link rel="canonical" href="https://snippets.halilbagosi.com/guides/swiftui-preview-without-xcode-project/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Snippets">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://snippets.halilbagosi.com/guides/swiftui-preview-without-xcode-project/">
+  <meta property="og:title" content="Preview SwiftUI Code Without an Xcode Project">
+  <meta property="og:description" content="Run a SwiftUI view, button style or Swift script from a snippet, with no Xcode project: #Preview blocks render as in Xcode, compiled by the Xcode you have.">
+  <meta property="og:image" content="https://snippets.halilbagosi.com/media/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snippets, the free code snippet manager for Mac, showing its gallery of snippets.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Preview SwiftUI Code Without an Xcode Project",
+        "description": "Run a SwiftUI view, button style or Swift script from a snippet, with no Xcode project: #Preview blocks render as in Xcode, compiled by the Xcode you have.",
+        "url": "https://snippets.halilbagosi.com/guides/swiftui-preview-without-xcode-project/",
+        "mainEntityOfPage": "https://snippets.halilbagosi.com/guides/swiftui-preview-without-xcode-project/",
+        "inLanguage": "en",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "image": "https://snippets.halilbagosi.com/media/social-card.png",
+        "author": {
+          "@type": "Person",
+          "@id": "https://snippets.halilbagosi.com/#author",
+          "name": "Halil Bagosi",
+          "url": "https://halilbagosi.com",
+          "sameAs": [
+            "https://github.com/halilbagosi"
+          ]
+        },
+        "publisher": {
+          "@id": "https://snippets.halilbagosi.com/#author"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Snippets",
+          "url": "https://snippets.halilbagosi.com/",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "macOS"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Snippets",
+            "item": "https://snippets.halilbagosi.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://snippets.halilbagosi.com/guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Preview SwiftUI Code Without an Xcode Project",
+            "item": "https://snippets.halilbagosi.com/guides/swiftui-preview-without-xcode-project/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need Xcode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, for Swift previews. Snippets uses the Swift compiler from your Xcode installation. Web and shader previews don’t need it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this a replacement for Swift Playgrounds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For quick experiments, often. Each snippet is its own small program or view, kept in a searchable library with the rest of your code, and it renders the same way Xcode previews do."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="../../icon-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="../../icon-dark.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../style.css?v=919be2d1a1">
+  <script>try{var n=navigator;if(/iPhone|iPad|iPod|Android/i.test(n.userAgent))document.documentElement.dataset.device="mobile"}catch(e){}</script>
+  <script src="../../site.js?v=48091eecfc" defer></script>
+  <script data-goatcounter="https://snippetsapp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+  </div>
+
+  <header class="nav glass">
+    <a class="brand" href="../../"><img class="theme-light" src="../../icon-light-64.png" width="28" height="28" alt=""><img class="theme-dark" src="../../icon-dark-64.png" width="28" height="28" alt="">snippets</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../../#features">features</a>
+      <a href="../../guides/" aria-current="page">guides</a>
+      <a href="../../support/">support</a>
+      <a href="../../privacy/">privacy</a>
+      <a href="../../license/">license</a>
+    </nav>
+    <a class="btn btn-glass btn-sponsor" href="https://github.com/sponsors/halilbagosi" target="_blank" rel="noopener"><svg viewBox="0 -.55 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14.2 6.9 13.2C3 9.7.5 7.4.5 4.6.5 2.4 2.2.7 4.4.7c1.2 0 2.5.6 3.6 1.8C9.1 1.3 10.4.7 11.6.7c2.2 0 3.9 1.7 3.9 3.9 0 2.8-2.5 5.1-6.4 8.6z"/></svg><span>Support Snippets</span></a>
+    <a class="btn btn-primary" href="https://github.com/halilbagosi/snippetsPage/releases/latest/download/Snippets.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="Snippets.dmg"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>download</span></a>
+  </header>
+
+  <main class="doc">
+    <div class="wrap wrap-narrow">
+      <p class="eyebrow reveal"><a href="../">// guides</a></p>
+      <h1 class="headline reveal">Preview SwiftUI code without an Xcode project</h1>
+      <p class="lede reveal">Want to see a SwiftUI view, a button style or a few lines of Swift run, without creating a
+      project or opening a playground? Keep them as snippets. Snippets compiles them with the Xcode you
+      already have and shows the result next to the source.</p>
+
+      <p>Snippets is a code snippet manager for Mac. Swift snippets get a <strong>preview</strong>
+      panel: press <strong>Run</strong> and the snippet is compiled and shown as a live, interactive
+      view, or as console output if it isn’t a view. There’s nothing to set up beyond having Xcode
+      installed.</p>
+
+      <h2>Run a SwiftUI preview</h2>
+      <ol>
+        <li>Create a snippet and paste your Swift code. The language is detected for you.</li>
+        <li>Switch the panel from <strong>source</strong> to <strong>preview</strong>.</li>
+        <li>Press <strong>Run</strong>.</li>
+      </ol>
+      <p>The first build of a snippet takes a few seconds. Running unchanged code again is instant,
+      because builds are cached. After you edit, the preview offers <strong>code changed — run
+      again</strong>.</p>
+
+      <h2><code>#Preview</code> blocks work as in Xcode</h2>
+      <p>If the snippet has a <code>#Preview { … }</code> block, its body is what you see, just as Xcode
+      would render it. That’s how to preview a view that needs arguments, and
+      <code>@Previewable @State</code> works for bindings:</p>
+      <pre><code>struct Badge: View {
+    var title: String
+
+    var body: some View {
+        Text(title)
+            .font(.headline)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(.blue.gradient, in: Capsule())
+            .foregroundStyle(.white)
+    }
+}
+
+#Preview {
+    Badge(title: "New")
+}</code></pre>
+      <p>Only the first <code>#Preview</code> counts; its name and traits are ignored.</p>
+
+      <h2>No <code>#Preview</code>? Snippets picks what to show</h2>
+      <p>Without a <code>#Preview</code> block, Snippets looks for something it can display, in this
+      order:</p>
+      <ul>
+        <li><strong>A view</strong>: a <code>View</code>, <code>Shape</code>,
+        <code>NSViewRepresentable</code> or <code>NSViewControllerRepresentable</code> that can be
+        created with no arguments. A view named <code>Preview</code> wins, then
+        <code>ContentView</code>, then the view no other code in the snippet creates.</li>
+        <li><strong>A style or modifier</strong>: a <code>ButtonStyle</code> is shown on a sample
+        button, a <code>ToggleStyle</code> on a live toggle, a <code>ViewModifier</code> on a line of
+        text.</li>
+        <li><strong>Anything else</strong> runs as a console program and shows what it prints. Top-level
+        code works, and so does <code>@main</code>.</li>
+      </ul>
+      <p>So this button style previews on its own, on a real button you can press:</p>
+      <pre><code>struct PressableStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(.tint, in: Capsule())
+            .foregroundStyle(.white)
+            .scaleEffect(configuration.isPressed ? 0.95 : 1)
+    }
+}</code></pre>
+      <p>And this is a complete console snippet:</p>
+      <pre><code>let words = ["keep", "find", "preview"]
+print(words.map(\.capitalized).joined(separator: " · "))</code></pre>
+
+      <h2>Share helpers between snippets</h2>
+      <p>A type defined in another snippet is found only if that snippet is one of this snippet’s
+      <strong>connections</strong> (editor ▸ connections). Connected snippets compile together with this
+      one, as one file, connections first. Keep a color palette or a formatter in one snippet and
+      connect it wherever you need it.</p>
+
+      <h2>Good to know</h2>
+      <ul>
+        <li><code>import SwiftUI</code> and <code>import AppKit</code> (or <code>Foundation</code> for
+        console code) are added if you leave them out.</li>
+        <li>Previews are macOS code: UIKit and iOS-only APIs won’t compile.</li>
+        <li>Compile errors point at the line in the snippet, such as <code>snippet:12:5</code>, and
+        common mistakes come with a hint.</li>
+        <li>Snippets finds the Swift compiler through <code>xcrun</code>, so it uses whichever Xcode
+        <code>xcode-select</code> points to.</li>
+        <li>A SwiftUI view runs inside Snippets itself, so a crash in the view (force-unwrapping
+        <code>nil</code>, say) takes the app down with it. Your library is safe. Console programs run
+        separately, and one still running after 10 seconds is stopped.</li>
+        <li>Swift previews always wait for you to press <strong>Run</strong>, even if web and shader
+        previews run automatically.</li>
+      </ul>
+
+      <h2>Common questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Do I need Xcode?</summary>
+        <p>Yes, for Swift previews. Snippets uses the Swift compiler from your Xcode installation. Web
+        and shader previews don’t need it.</p>
+      </details>
+      <details>
+        <summary>Is this a replacement for Swift Playgrounds?</summary>
+        <p>For quick experiments, often. Each snippet is its own small program or view, kept in a
+        searchable library with the rest of your code, and it renders the same way Xcode previews
+        do.</p>
+      </details>
+      </div>
+
+      <div class="card glass guide-cta reveal">
+        <h2>Try it in Snippets</h2>
+        <p>Snippets is a free code snippet manager for Mac, with live previews and an MCP server for
+        your AI agents. No account, no tracking.</p>
+        <a class="btn btn-primary" href="https://github.com/halilbagosi/snippetsPage/releases/latest/download/Snippets.dmg" data-goatcounter-click="download-dmg" data-goatcounter-title="Snippets.dmg">Download for Mac</a>
+        <span class="muted">free · macOS 26 or later</span>
+      </div>
+
+      <p class="meta reveal">Updated 8 December 2026</p>
+
+      <h2 class="reveal">More guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card glass reveal" href="../../guides/mcp-code-snippets/">
+          <h3>Your snippets in every AI agent</h3>
+          <p>Connect your code snippet library to Claude Code, Codex, Copilot, Cursor or Gemini CLI over MCP, so agents can find, use and save your snippets.</p>
+        </a>
+        <a class="guide-card glass reveal" href="../../guides/glsl-metal-shader-preview/">
+          <h3>Live GLSL and Metal shader previews</h3>
+          <p>Write a fragment shader, see it run instantly. Snippets previews Shadertoy-style GLSL and Metal shaders on your Mac, with sliders for your uniforms.</p>
+        </a>
+        <a class="guide-card glass reveal" href="../../guides/react-component-preview/">
+          <h3>Live React and HTML previews</h3>
+          <p>Keep React components and HTML/CSS snippets in a library that renders them live, with Tailwind built in and a slider for every prop default.</p>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Halil Bagosi</span>
+      <nav aria-label="Footer">
+        <a href="../../guides/">guides</a>
+        <a href="../../support/">support</a>
+        <a href="../../privacy/">privacy</a>
+        <a href="../../license/">license</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

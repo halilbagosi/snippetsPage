@@ -3,13 +3,140 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Snippets Support</title>
-  <meta name="description" content="Get help with Snippets for macOS: answers to common questions and how to contact support.">
+  <title>Snippets Support: Help and FAQ for the Mac App</title>
+  <meta name="description" content="Get help with Snippets, the free code snippet manager for Mac: answers to common questions about previews, Swift, AI agents and MCP, and how to contact support.">
+  <link rel="canonical" href="https://snippets.halilbagosi.com/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Snippets">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://snippets.halilbagosi.com/support/">
+  <meta property="og:title" content="Snippets Support: Help and FAQ for the Mac App">
+  <meta property="og:description" content="Get help with Snippets, the free code snippet manager for Mac: answers to common questions about previews, Swift, AI agents and MCP, and how to contact support.">
+  <meta property="og:image" content="https://snippets.halilbagosi.com/media/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Snippets, the free code snippet manager for Mac, showing its gallery of snippets.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What do I need to run Snippets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Mac running macOS 26 or later. To preview Swift snippets you also need Xcode installed. Snippets finds the Swift compiler through xcrun, so it uses whichever Xcode xcode-select points to."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why doesn’t my preview run on its own?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Previewing a snippet runs its code, so by default Snippets waits for you to press Run. To run web and Metal previews automatically, turn on Run Previews Automatically in Settings ▸ Preferences. Swift previews always wait for you to press Run, whatever the setting says."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "A preview says it needs packages from esm.sh",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Web snippets that import npm packages (such as framer-motion or gsap) load them from esm.sh. Snippets asks you first, separately for each snippet, with a banner naming the packages. Allow it to run the preview. This is the only way a preview reaches the internet, and it needs a connection."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My Swift preview doesn’t compile",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Only macOS code works. UIKit and iOS-only APIs won’t compile. A view must be creatable with no arguments. If yours needs arguments, add a #Preview { … } block that creates it. A type from another snippet is only found if that snippet is one of this snippet’s connections (editor ▸ connections). Errors point at the line, e.g. snippet:12:5. Common mistakes come with a hint."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Snippets quit when I ran a Swift preview",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A SwiftUI view preview runs inside Snippets itself, so a crash in the view, such as force-unwrapping nil, takes the app down with it. Your library is safe; reopen Snippets and fix the code. Console programs run separately, so a crash there only ends that run."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I back up my library or move it to another Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose File ▸ Export Library… (⇧⌘E) to save every snippet, with its collections, connections, preview settings and media, to one .snippets file. On the other Mac, choose File ▸ Import Snippets… (⇧⌘I) or just open the file. If a snippet already exists, you can skip it, replace it, or stop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I deleted a snippet by mistake",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Deleted snippets go to Trash in the sidebar first. Open Trash and restore it from there."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does saving copied code work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Turn on Offer to Save Copied Code in Settings ▸ Preferences. When you copy something in another app that looks like code, Snippets offers to save it. It ignores anything password managers and other apps mark as private, and it saves nothing unless you choose to."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I copy a snippet without switching apps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Click the scissors icon in the menu bar. Type to search, use ↑ and ↓ to choose, and press ⏎ to copy. ⌘1–⌘4 switch between Favorites, Frequent, Recent and All, and ⌘⏎ opens the snippet in the main window."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I closed the window but Snippets is still running",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "That’s intended: Snippets stays in the menu bar so quick copy keeps working. To quit, open the menu bar panel and click Quit in its footer, or press ⌘Q while Snippets is the active app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use Snippets from Shortcuts or Siri?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Snippets offers actions to create, find, copy, open and favorite snippets. Find them in the Shortcuts app under Snippets."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Snippets collect my data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your library stays on your Mac unless you connect an AI agent. See the Privacy Policy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use Snippets with AI agents?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, with any agent that supports MCP. Turn on Settings ▸ Agents ▸ Allow Agent Access, then pick your agent from Copy Setup. Agents can find and use your snippets, and create or change them if you also turn on Allow Agents to Edit. They can’t delete them."
+        }
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="../icon-light.png" media="(prefers-color-scheme: light)">
   <link rel="icon" href="../icon-dark.png" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="../style.css?v=12e4d4f943">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=919be2d1a1">
   <script>try{var n=navigator;if(/iPhone|iPad|iPod|Android/i.test(n.userAgent))document.documentElement.dataset.device="mobile"}catch(e){}</script>
   <script src="../site.js?v=48091eecfc" defer></script>
   <script data-goatcounter="https://snippetsapp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -21,9 +148,10 @@
   </div>
 
   <header class="nav glass">
-    <a class="brand" href="../"><img class="theme-light" src="../icon-light.png" alt=""><img class="theme-dark" src="../icon-dark.png" alt="">snippets</a>
+    <a class="brand" href="../"><img class="theme-light" src="../icon-light-64.png" width="28" height="28" alt=""><img class="theme-dark" src="../icon-dark-64.png" width="28" height="28" alt="">snippets</a>
     <nav class="nav-links" aria-label="Site">
       <a href="../#features">features</a>
+      <a href="../guides/">guides</a>
       <a href="../support/" aria-current="page">support</a>
       <a href="../privacy/">privacy</a>
       <a href="../license/">license</a>
@@ -158,6 +286,7 @@
     <div class="wrap">
       <span>© 2026 Halil Bagosi</span>
       <nav aria-label="Footer">
+        <a href="../guides/">guides</a>
         <a href="../support/">support</a>
         <a href="../privacy/">privacy</a>
         <a href="../license/">license</a>
