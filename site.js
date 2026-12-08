@@ -257,22 +257,6 @@
       `H${r}A${r} ${r} 0 0 1 0 ${n(h - r)}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
   }
 
-  // The largest circular corner radius whose rounded rect still contains
-  // the outline `d`, found from points along its top-left corner.
-  const probe = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  function containedRadius(d, w, h) {
-    probe.setAttribute("d", d);
-    const length = probe.getTotalLength(), pts = [];
-    for (let i = 0; i <= 400; i++) {
-      const q = probe.getPointAtLength((length * i) / 400);
-      if (q.x < w / 2 && q.y < h / 2) pts.push(q);
-    }
-    const fits = (r) => pts.every((q) => q.x >= r || q.y >= r || (q.x - r) ** 2 + (q.y - r) ** 2 <= r * r + 0.01);
-    let lo = 0, hi = Math.min(w, h) / 2;
-    for (let i = 0; i < 20; i++) { const mid = (lo + hi) / 2; fits(mid) ? (lo = mid) : (hi = mid); }
-    return lo;
-  }
-
   // Top-level comma split: "url(a), linear-gradient(red, blue)" → 2 layers.
   function layers(value) {
     const out = [];
@@ -288,30 +272,17 @@
 
   const PROPS = ["clipPath", "borderRadius", "borderColor", "backgroundImage", "backgroundSize", "backgroundRepeat", "backgroundOrigin", "backgroundPosition"];
 
-  // The contained radius depends only on the corner's shape, not its size:
-  // for continuous corners on the smoothing actually used, for capsules on
-  // how far the ends reach. Measure each shape once on a 100 px corner and
-  // scale it (sampling an outline costs ~20 ms; 40 elements did it on load).
-  const ratios = new Map();
+  // The largest circular corner radius whose rounded rect still contains
+  // the continuous outline. It depends only on the corner's shape, so it was
+  // measured once, offline, by sampling the outlines above (sampling at load
+  // cost ~20 ms per shape): for continuous corners it is 0.998–1.000 × R at
+  // every smoothing from 0 to 1, and for capsules, whose ends always reach
+  // 1.2 × R here (shape() leaves shorter ones round), 0.891 × R. A hair
+  // under both, so the circle never pokes past the outline.
+  const CONTINUOUS_INNER = 0.997, CAPSULE_INNER = 0.89;
   function innerRadius(capsule, w, h, radius) {
-    const S = 100;
-    if (capsule) {
-      const R = h / 2, K = (S * Math.min(CAPSULE_REACH * R, w / 2)) / R;
-      const key = `c${K.toFixed(2)}`;
-      if (!ratios.has(key)) {
-        const W = K < CAPSULE_REACH * S - 0.01 ? 2 * K : 2 * K + 2 * S;
-        ratios.set(key, containedRadius(capsulePath(0, 0, W, 2 * S), W, 2 * S) / S);
-      }
-      return ratios.get(key) * R;
-    }
-    const R = Math.min(radius, Math.min(w, h) / 2);
-    const s = Math.max(0, Math.min(SMOOTHING, Math.min(w, h) / 2 / R - 1));
-    const key = `r${s.toFixed(3)}`;
-    if (!ratios.has(key)) {
-      const W = 2 * S * (1 + s);
-      ratios.set(key, containedRadius(continuousPath(0, 0, W, W, S), W, W) / S);
-    }
-    return ratios.get(key) * R;
+    if (capsule) return CAPSULE_INNER * (h / 2);
+    return CONTINUOUS_INNER * Math.min(radius, Math.min(w, h) / 2);
   }
 
   function reset(el) {
