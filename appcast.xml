@@ -5,6 +5,20 @@
     <link>https://snippets.halilbagosi.com/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Snippets 2.0.1</title>
+      <pubDate>Tue, 08 Dec 2026 16:11:02 GMT</pubDate>
+      <sparkle:version>451</sparkle:version>
+      <sparkle:shortVersionString>2.0.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;Select mode ends after you export or move, and after you confirm a delete&lt;/li&gt;
+&lt;li&gt;A cleaner field for naming a preview config, and a rounded preview button&lt;/li&gt;
+&lt;li&gt;Fixes: deleted collections and snippets no longer linger in the sidebar, Favorites, filters and menus (putting them back restores them), and the welcome tour and What's New no longer shift the window's content&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/halilbagosi/snippetsPage/releases/download/v2.0.1/Snippets.dmg" length="30348974" type="application/octet-stream" sparkle:edSignature="ttOig7IYR+owchr7ImU3PfHLs4Ek58AApPS/jXKSlOCjfkDPMM0xxYC+L74gZ832SIRD7J5m2dItDUwSEXfIBw==" />
+    </item>
+    <item>
       <title>Snippets 2.0</title>
       <pubDate>Thu, 03 Dec 2026 13:08:22 GMT</pubDate>
       <sparkle:version>431</sparkle:version>
