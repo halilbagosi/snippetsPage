@@ -78,14 +78,14 @@
   margin: -3.11% -4.585% -3%;
 }
 
-/* Hero entrance: the window materializes on the slower page spring. */
-.js .hero-window.reveal { transform: translate3d(0, 40px, 0) scale(0.96); }
-.js .hero-window.reveal.is-in {
-  transition:
-    opacity 600ms var(--ease-out),
-    filter 600ms var(--ease-out),
-    transform var(--spring-page-d) var(--spring-page);
-  transition-delay: 160ms;
+/* Hero entrance: the window rises on the slower page spring, with the first
+   paint (see .hero .reveal in style.css). */
+@keyframes hero-window-in {
+  from { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.hero .hero-window.reveal, .js .hero .hero-window.reveal, .js .hero .hero-window.reveal.is-in {
+  animation: hero-window-in var(--spring-page-d) var(--spring-page) 160ms both;
 }
 
 
@@ -403,6 +403,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hero-window.reveal { transform: none; }
+  .hero .hero-window.reveal, .js .hero .hero-window.reveal, .js .hero .hero-window.reveal.is-in { animation: hero-fade 200ms ease both; }
   .desk-panel, .desk.is-open .desk-panel { transform: none; transition: opacity 160ms ease; }
 }

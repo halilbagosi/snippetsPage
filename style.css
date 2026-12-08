@@ -369,32 +369,130 @@ code, kbd {
 
 /* ───────────── Chips (lang:swift etc.) ───────────── */
 
+/* Chips match the app's filter chips: at rest the unselected chip (a faint
+   accent tint, darkened accent text in light, white in dark); on hover the
+   selected chip's colours (the saturated selected fill, white text, a soft
+   glow), with no change in size; a pressed language chip keeps them. --c is the tint, --c-ink the light-mode
+   text, --c-sel the selected fill; the .lang-* classes below carry the
+   app's exact colours. The tint is
+   liquid glass, not frosted: a light blur that keeps what is behind it
+   legible, and depth from light caught in the edges (a bright top-left
+   rim, a dimmer bottom-right one, a faint inner glow). A press squeezes the
+   chip to 0.95, as in the app (DSToken.Motion.press). */
 .chip {
   --c: var(--accent);
+  --c-ink: color-mix(in srgb, var(--c) 62%, black);
+  --c-sel: var(--c);
+  /* The selected colours and glow fade in and out on a gentle ease-in-out;
+     the glow takes a little longer, so it blooms after the fill. */
+  --chip-fade: cubic-bezier(0.4, 0, 0.2, 1);
+  --rim-hi: rgba(255, 255, 255, 0.85);
+  --rim-lo: rgba(255, 255, 255, 0.4);
+  --rim-glow: rgba(255, 255, 255, 0.35);
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  height: 30px;
+  padding: 0 12px;
   font-family: var(--mono);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 9px;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
+  border-radius: 8px;
+  color: var(--c-ink);
+  background-color: color-mix(in srgb, var(--c) 14%, transparent);
+  -webkit-backdrop-filter: blur(3px) saturate(180%);
+  backdrop-filter: blur(3px) saturate(180%);
+  box-shadow:
+    inset 1px 1px 0 var(--rim-hi),
+    inset -1px -1px 0 var(--rim-lo),
+    inset 0 0 8px -2px var(--rim-glow),
+    0 2px 6px -2px color-mix(in srgb, var(--c) 25%, transparent),
+    0 0 0 0 transparent;
   white-space: nowrap;
   /* Chips are labels, not controls: keep the arrow, not the text I-beam. */
   cursor: default;
-  /* No border-color: site.js redraws the border as an SVG layer. */
-  transition: background-color 140ms ease-out, box-shadow 180ms ease-out, translate 180ms var(--ease-out);
+  transition:
+    background-color 400ms var(--chip-fade),
+    color 400ms var(--chip-fade),
+    box-shadow 560ms var(--chip-fade),
+    scale 110ms ease-out;
 }
-@media (hover: hover) {
-  .chip:hover {
-    background: color-mix(in srgb, var(--c) 20%, transparent);
-    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c) 70%, transparent);
-    translate: 0 -1px;
+.chip:active { scale: 0.95; }
+@media (prefers-color-scheme: dark) {
+  .chip {
+    --rim-hi: rgba(255, 255, 255, 0.32);
+    --rim-lo: rgba(255, 255, 255, 0.1);
+    --rim-glow: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    background-color: color-mix(in srgb, var(--c) 28%, transparent);
+    box-shadow:
+      inset 1px 1px 0 var(--rim-hi),
+      inset -1px -1px 0 var(--rim-lo),
+      inset 0 0 8px -2px var(--rim-glow),
+      0 2px 6px -2px rgba(0, 0, 0, 0.45),
+      0 0 0 0 transparent;
   }
 }
+/* Selected: a language chip that was pressed (site.js toggles .is-on), or
+   any chip under the pointer. .just-off holds the hover colour back from a
+   chip that was just turned off until the pointer leaves it. */
+.chip.is-on {
+  --rim-hi: rgba(255, 255, 255, 0.7);
+  --rim-lo: rgba(255, 255, 255, 0.28);
+  --rim-glow: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  background-color: color-mix(in srgb, var(--c-sel) 92%, transparent);
+  box-shadow:
+    inset 1px 1px 0 var(--rim-hi),
+    inset -1px -1px 0 var(--rim-lo),
+    inset 0 0 8px -2px var(--rim-glow),
+    0 3px 10px -4px color-mix(in srgb, var(--c-sel) 55%, transparent),
+    0 0 18px color-mix(in srgb, var(--c-sel) 40%, transparent);
+}
+@media (hover: hover) {
+  .chip:hover:not(.just-off) {
+    --rim-hi: rgba(255, 255, 255, 0.7);
+    --rim-lo: rgba(255, 255, 255, 0.28);
+    --rim-glow: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    background-color: color-mix(in srgb, var(--c-sel) 92%, transparent);
+    box-shadow:
+      inset 1px 1px 0 var(--rim-hi),
+      inset -1px -1px 0 var(--rim-lo),
+      inset 0 0 8px -2px var(--rim-glow),
+      0 3px 10px -4px color-mix(in srgb, var(--c-sel) 55%, transparent),
+      0 0 18px color-mix(in srgb, var(--c-sel) 40%, transparent);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .chip.is-on {
+    --rim-hi: rgba(255, 255, 255, 0.45);
+    --rim-lo: rgba(255, 255, 255, 0.15);
+    --rim-glow: rgba(255, 255, 255, 0.18);
+    background-color: color-mix(in srgb, var(--c-sel) 62%, transparent);
+  }
+}
+@media (hover: hover) and (prefers-color-scheme: dark) {
+  .chip:hover:not(.just-off) {
+    --rim-hi: rgba(255, 255, 255, 0.45);
+    --rim-lo: rgba(255, 255, 255, 0.15);
+    --rim-glow: rgba(255, 255, 255, 0.18);
+    background-color: color-mix(in srgb, var(--c-sel) 62%, transparent);
+  }
+}
+.langs .chip[role="button"] { cursor: pointer; }
+/* LanguageDetector's accentHex (tint), FilterTag's light text (the
+   saturated accent blended toward black, darker only where 4.5:1 needs it),
+   and accentHexSelectedFill as the gallery boosts it (selected). */
+.chip.lang-html       { --c: #ef4444; --c-ink: #a50000; --c-sel: #ff0000; }
+.chip.lang-swift      { --c: #f97316; --c-ink: #ad4700; --c-sel: #da5e00; }
+.chip.lang-javascript { --c: #eab308; --c-ink: #856500; --c-sel: #a07a00; }
+.chip.lang-json       { --c: #10b981; --c-ink: #00754e; --c-sel: #009e71; }
+.chip.lang-react      { --c: #61dafb; --c-ink: #007291; --c-sel: #008dc9; }
+.chip.lang-glsl       { --c: #1e90ff; --c-ink: #005ab2; --c-sel: #006ef4; }
+.chip.lang-typescript { --c: #2563eb; --c-ink: #0033a1; --c-sel: #0050ff; }
+.chip.lang-metal      { --c: #a855f7; --c-ink: #5800ab; --c-sel: #8600ff; }
+.chip.lang-css        { --c: #ec4899; --c-ink: #a20050; --c-sel: #e4005f; }
 .chip-row {
   display: flex;
   flex-wrap: wrap;
@@ -423,20 +521,21 @@ code, kbd {
   transition-delay: calc(min(var(--i, 0) * 20ms, 120ms));
 }
 /* .reveal.is-in replaces the whole transition list, so a revealed chip
-   restates its hover transitions, undelayed by the reveal stagger. */
+   restates its hover and press transitions, undelayed by the reveal stagger. */
 .js .chip.reveal.is-in {
   transition:
     opacity 360ms var(--ease-out),
     filter 360ms var(--ease-out),
     transform var(--spring-reveal-d) var(--spring-reveal),
-    background-color 140ms ease-out,
-    box-shadow 180ms ease-out,
-    translate 180ms var(--ease-out);
+    background-color 400ms var(--chip-fade),
+    color 400ms var(--chip-fade),
+    box-shadow 560ms var(--chip-fade),
+    scale 110ms ease-out;
   transition-delay:
     calc(min(var(--i, 0) * 20ms, 120ms)),
     calc(min(var(--i, 0) * 20ms, 120ms)),
     calc(min(var(--i, 0) * 20ms, 120ms)),
-    0ms, 0ms, 0ms;
+    0ms, 0ms, 0ms, 0ms;
 }
 
 /* ───────────── Footer ───────────── */
@@ -498,15 +597,63 @@ code, kbd {
   gap: 16px;
   margin: 16px 0 24px;
 }
+/* Hover: a slow, soft lift. It moves with `translate`, not `transform`: the
+   cards are .reveal, whose .is-in rule owns `transform` (and the whole
+   transition list, restated below the same way as the chips'). Border
+   colour is left alone: site.js redraws glass borders as an SVG layer. The
+   resting shadow list matches the hover one, so it interpolates cleanly. */
 a.guide-card {
   display: block;
   padding: 22px 24px 24px;
   color: inherit;
-  box-shadow: inset 0 1px 0 var(--glass-rim);
-  transition: transform 180ms var(--ease-out);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    0 0 0 0 transparent,
+    0 0 0 0 transparent;
+  transition:
+    translate 420ms var(--ease-out),
+    box-shadow 420ms var(--ease-out),
+    background-color 300ms ease;
 }
-a.guide-card:hover { text-decoration: none; transform: translateY(-2px); }
-.guide-card h3 { font-size: 17px; letter-spacing: -0.01em; margin: 0 0 6px; color: var(--text); }
+a.guide-card:hover { text-decoration: none; }
+.js a.guide-card.reveal.is-in {
+  transition:
+    opacity 360ms var(--ease-out),
+    filter 360ms var(--ease-out),
+    transform var(--spring-reveal-d) var(--spring-reveal),
+    translate 420ms var(--ease-out),
+    box-shadow 420ms var(--ease-out),
+    background-color 300ms ease;
+  transition-delay:
+    calc(min(var(--i, 0) * 20ms, 120ms)),
+    calc(min(var(--i, 0) * 20ms, 120ms)),
+    calc(min(var(--i, 0) * 20ms, 120ms)),
+    0ms, 0ms, 0ms;
+}
+.guide-card h3 {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  color: var(--text);
+  transition: color 300ms ease;
+}
+@media (hover: hover) {
+  a.guide-card:hover {
+    translate: 0 -2px;
+    background-color: var(--glass-strong);
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim),
+      0 2px 6px -2px rgba(15, 23, 42, 0.06),
+      0 22px 44px -26px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  a.guide-card:hover h3 { color: var(--accent); }
+  a.guide-card:active { translate: 0 0; transition-duration: 160ms; }
+}
+a.guide-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+a.guide-card:focus-visible h3 { color: var(--accent); }
 .guide-card p { margin: 0; color: var(--text-3); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
 .guide-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 48px; }
 .guide-cta h2, .doc .guide-cta h2 { flex-basis: 100%; margin: 0; }
@@ -585,15 +732,40 @@ a.guide-card:hover { text-decoration: none; transform: translateY(-2px); }
   .nav .btn { width: 36px; height: 36px; padding: 0; }
 }
 
+/* The hero arrives with the first paint instead of waiting for site.js:
+   a CSS animation on opacity and transform only, both of which run on the
+   compositor (a blur can't), so the hero image counts as painted for LCP
+   at once. Same spring and stagger as the scroll reveal. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.hero .reveal, .js .hero .reveal, .js .hero .reveal.is-in {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+  animation: hero-in var(--spring-reveal-d) var(--spring-reveal) both;
+}
+.hero .display { animation-delay: 20ms; }
+.hero .lede { animation-delay: 40ms; }
+.hero .hero-actions { animation-delay: 60ms; }
+.hero .soon { animation-delay: 80ms; }
+.hero .hero-meta { animation-delay: 100ms; }
+
 /* ───────────── Accessibility preferences ───────────── */
 
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .glow { animation: none; }
   .js .reveal { transform: none; filter: none; }
   .js .reveal.is-in { transition: opacity 200ms ease; transition-delay: 0ms; }
-  .js .chip.reveal.is-in { transition: opacity 200ms ease, background-color 140ms ease-out, box-shadow 180ms ease-out; transition-delay: 0ms; }
-  .chip:hover { translate: none; }
+  .hero .reveal, .js .hero .reveal, .js .hero .reveal.is-in { animation: hero-fade 200ms ease both; }
+  .js .chip.reveal.is-in { transition: opacity 200ms ease, background-color 400ms var(--chip-fade), color 400ms var(--chip-fade), box-shadow 560ms var(--chip-fade); transition-delay: 0ms; }
+  .chip:active { scale: none; }
+  .js a.guide-card.reveal.is-in { transition: opacity 200ms ease, box-shadow 300ms ease, background-color 300ms ease; transition-delay: 0ms; }
+  a.guide-card:hover, a.guide-card:active { translate: none; }
   .faq summary::after { transition-duration: 1ms; }
   .faq details::details-content { transition: none; }
   .btn:active { transform: none; }
@@ -602,6 +774,7 @@ a.guide-card:hover { text-decoration: none; transform: translateY(-2px); }
 @media (prefers-reduced-transparency: reduce) {
   .glass, .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--canvas); }
   .glow { display: none; }
+  .chip { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 @media (prefers-contrast: more) {

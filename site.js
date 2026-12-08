@@ -58,6 +58,29 @@
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
 
+  // ───────────── Language chips: press to turn one on ─────────────
+  // Like the gallery's filter chips: a press selects a chip and it stays
+  // selected until pressed again. Turning one off holds back its hover
+  // colour until the pointer leaves, so the change shows at once.
+
+  document.querySelectorAll(".langs .chip").forEach((chip) => {
+    chip.setAttribute("role", "button");
+    chip.setAttribute("tabindex", "0");
+    chip.setAttribute("aria-pressed", "false");
+    const toggle = () => {
+      const on = chip.classList.toggle("is-on");
+      chip.setAttribute("aria-pressed", String(on));
+      chip.classList.toggle("just-off", !on);
+    };
+    chip.addEventListener("click", toggle);
+    chip.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      toggle();
+    });
+    chip.addEventListener("pointerleave", () => chip.classList.remove("just-off"));
+  });
+
   // ───────────── Videos: theme-matched source, play only while visible ─────────────
 
   const videos = [...document.querySelectorAll("video[data-src]")];
@@ -265,29 +288,58 @@
 
   const PROPS = ["clipPath", "borderRadius", "borderColor", "backgroundImage", "backgroundSize", "backgroundRepeat", "backgroundOrigin", "backgroundPosition"];
 
+  // The contained radius depends only on the corner's shape, not its size:
+  // for continuous corners on the smoothing actually used, for capsules on
+  // how far the ends reach. Measure each shape once on a 100 px corner and
+  // scale it (sampling an outline costs ~20 ms; 40 elements did it on load).
+  const ratios = new Map();
+  function innerRadius(capsule, w, h, radius) {
+    const S = 100;
+    if (capsule) {
+      const R = h / 2, K = (S * Math.min(CAPSULE_REACH * R, w / 2)) / R;
+      const key = `c${K.toFixed(2)}`;
+      if (!ratios.has(key)) {
+        const W = K < CAPSULE_REACH * S - 0.01 ? 2 * K : 2 * K + 2 * S;
+        ratios.set(key, containedRadius(capsulePath(0, 0, W, 2 * S), W, 2 * S) / S);
+      }
+      return ratios.get(key) * R;
+    }
+    const R = Math.min(radius, Math.min(w, h) / 2);
+    const s = Math.max(0, Math.min(SMOOTHING, Math.min(w, h) / 2 / R - 1));
+    const key = `r${s.toFixed(3)}`;
+    if (!ratios.has(key)) {
+      const W = 2 * S * (1 + s);
+      ratios.set(key, containedRadius(continuousPath(0, 0, W, W, S), W, W) / S);
+    }
+    return ratios.get(key) * R;
+  }
+
   function reset(el) {
     if (!touched.has(el)) return;
     for (const prop of PROPS) el.style[prop] = "";
     touched.delete(el);
   }
 
-  function shape(el) {
-    reset(el);
+  // Reads only: computed style and the size the ResizeObserver reported, so
+  // measuring a batch never forces layout. Returns the styles to write.
+  const boxes = new WeakMap();
+  function measure(el) {
     const cs = getComputedStyle(el);
     const radius = parseFloat(cs.borderTopLeftRadius);
-    const w = el.offsetWidth, h = el.offsetHeight;
-    if (cs.display === "inline" || !w || !h || !(radius >= 3)) return;
+    const [w, h] = boxes.get(el) ?? [el.offsetWidth, el.offsetHeight];
+    if (cs.display === "inline" || !w || !h || !(radius >= 3)) return null;
     const capsule = radius >= Math.min(w, h) / 2 - 0.5;
-    if (capsule && w < h * 1.2) return;   // a circle, or nearly: leave it round
+    if (capsule && w < h * 1.2) return null;   // a circle, or nearly: leave it round
     const outline = (inset) => capsule
       ? capsulePath(inset, inset, w - 2 * inset, h - 2 * inset)
       : continuousPath(inset, inset, w - 2 * inset, h - 2 * inset, Math.max(0, radius - inset));
 
     const d = outline(0);
-    const inner = containedRadius(d, w, h);
-    el.style.borderRadius = `${n(inner)}px`;
-    el.style.clipPath = `path(evenodd, "M${-BLEED} ${-BLEED}H${w + BLEED}V${h + BLEED}H${-BLEED}Z` +
-      `${roundedPath(w, h, inner)}${d}")`;
+    const inner = innerRadius(capsule, w, h, radius);
+    const out = {
+      borderRadius: `${n(inner)}px`,
+      clipPath: `path(evenodd, "M${-BLEED} ${-BLEED}H${w + BLEED}V${h + BLEED}H${-BLEED}Z${roundedPath(w, h, inner)}${d}")`,
+    };
 
     const bw = parseFloat(cs.borderTopWidth);
     const color = cs.borderTopColor;
@@ -299,29 +351,46 @@
         const given = layers(value);
         return [fallback, ...own.map((_, i) => given[i % given.length])].join(", ");
       };
-      el.style.backgroundImage = [`url("data:image/svg+xml,${encodeURIComponent(svg)}")`, ...own].join(", ");
-      el.style.backgroundSize = list(cs.backgroundSize, "100% 100%");
-      el.style.backgroundRepeat = list(cs.backgroundRepeat, "no-repeat");
-      el.style.backgroundOrigin = list(cs.backgroundOrigin, "border-box");
-      el.style.backgroundPosition = list(cs.backgroundPosition, "0% 0%");
-      el.style.borderColor = "transparent";
+      out.backgroundImage = [`url("data:image/svg+xml,${encodeURIComponent(svg)}")`, ...own].join(", ");
+      out.backgroundSize = list(cs.backgroundSize, "100% 100%");
+      out.backgroundRepeat = list(cs.backgroundRepeat, "no-repeat");
+      out.backgroundOrigin = list(cs.backgroundOrigin, "border-box");
+      out.backgroundPosition = list(cs.backgroundPosition, "0% 0%");
+      out.borderColor = "transparent";
     }
-    touched.set(el, true);
+    return out;
+  }
+
+  // All resets, then all reads, then all writes: one style pass per batch
+  // instead of one per element.
+  function shapeAll(els) {
+    els.forEach(reset);
+    const plans = els.map(measure);
+    els.forEach((el, i) => {
+      if (!plans[i]) return;
+      Object.assign(el.style, plans[i]);
+      touched.set(el, true);
+    });
   }
 
   if (window.ResizeObserver && CSS.supports("clip-path", 'path(evenodd, "M0 0H1V1Z")')) {
     const shaped = [];
-    const sizes = new ResizeObserver((entries) => entries.forEach((e) => shape(e.target)));
+    const sizes = new ResizeObserver((entries) => {
+      for (const e of entries) {
+        const box = e.borderBoxSize?.[0];
+        if (box) boxes.set(e.target, [box.inlineSize, box.blockSize]);
+      }
+      shapeAll(entries.map((e) => e.target));
+    });
     for (const el of document.body.querySelectorAll("*")) {
       if (el instanceof SVGElement) continue;
       const r = getComputedStyle(el).borderTopLeftRadius;
       if (r.includes("%") || !(parseFloat(r) >= 3)) continue;
       shaped.push(el);
-      sizes.observe(el);
+      sizes.observe(el, { box: "border-box" });
     }
     // Borders are baked into the SVG in the current theme's colour.
-    const reshape = () => shaped.forEach(shape);
-    systemDark.addEventListener("change", reshape);
+    systemDark.addEventListener("change", () => shapeAll(shaped));
   }
 
 })();
