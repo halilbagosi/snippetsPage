@@ -5,6 +5,20 @@
     <link>https://snippets.halilbagosi.com/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Snippets 2.0.3</title>
+      <pubDate>Thu, 10 Dec 2026 21:32:46 GMT</pubDate>
+      <sparkle:version>483</sparkle:version>
+      <sparkle:shortVersionString>2.0.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;Share links show previews: whoever opens a link can run shared HTML, CSS, JavaScript, TypeScript, React and GLSL snippets right in their browser, in a sandbox&lt;/li&gt;
+&lt;li&gt;Right-click a collection to move it into another collection or back to the top level, export it, or copy a share link&lt;/li&gt;
+&lt;li&gt;The symbol grid in the collection sheet has corners that follow the sheet's&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/halilbagosi/snippetsPage/releases/download/v2.0.3/Snippets.dmg" length="30464374" type="application/octet-stream" sparkle:edSignature="ByZBUBywc9P8r0bDsVREAUIZVuYTgD1eyyx+vB+bDXBScqjeW3Ug1KGX+gGGLlfFddeDXfAHFTBbuwrcaVhtCw==" />
+    </item>
+    <item>
       <title>Snippets 2.0.2</title>
       <pubDate>Thu, 10 Dec 2026 10:46:59 GMT</pubDate>
       <sparkle:version>474</sparkle:version>
