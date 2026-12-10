@@ -781,3 +781,21 @@ a.guide-card:focus-visible h3 { color: var(--accent); }
   :root { --glass-edge: color-mix(in srgb, var(--text) 45%, transparent); --text-3: var(--text-2); }
   .glass { background: var(--canvas); }
 }
+
+/* Share page: snippets decoded from the link's fragment. */
+.share-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px; }
+.share-actions[hidden], .share-note[hidden] { display: none; }
+.share-note { color: var(--text-3); font-size: 14px; }
+.share-group { margin-top: 40px; }
+.share-snippet { position: relative; }
+.share-snippet-head { display: flex; align-items: baseline; gap: 12px; padding-right: 72px; }
+.share-snippet-head h3 { margin: 0; }
+.share-lang { font-family: var(--mono); font-size: 12px; color: var(--text-3); text-transform: lowercase; }
+.share-desc { color: var(--text-2); margin: 6px 0 0; }
+.share-code {
+  margin: 14px 0 0; padding: 14px 16px; max-height: 480px; overflow: auto;
+  background: var(--code-bg); border-radius: var(--r-sm); border: 1px solid var(--glass-edge);
+  font: 13px/1.5 var(--mono); white-space: pre; tab-size: 4;
+}
+.share-code code { background: none; padding: 0; font: inherit; }
+.share-copy { position: absolute; top: 20px; right: 22px; padding: 5px 12px; font-size: 13px; }

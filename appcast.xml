@@ -5,6 +5,22 @@
     <link>https://snippets.halilbagosi.com/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Snippets 2.0.2</title>
+      <pubDate>Thu, 10 Dec 2026 10:46:59 GMT</pubDate>
+      <sparkle:version>474</sparkle:version>
+      <sparkle:shortVersionString>2.0.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;Share snippets and collections as links: Copy Share Link in the right-click menu or in select mode. Whoever opens the link sees the code in their browser and can open it in Snippets; nothing is uploaded&lt;/li&gt;
+&lt;li&gt;Multi-file WebGL2 projects: connect GLSL shaders to a JavaScript, TypeScript, React or HTML snippet and they run together&lt;/li&gt;
+&lt;li&gt;AI agents can create collections and subcollections&lt;/li&gt;
+&lt;li&gt;A new collection leaves you in the gallery, where it appears, instead of opening it&lt;/li&gt;
+&lt;li&gt;An open snippet's card follows the gallery's background style&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/halilbagosi/snippetsPage/releases/download/v2.0.2/Snippets.dmg" length="30462946" type="application/octet-stream" sparkle:edSignature="9G/t8m5Qi0g0b9mssLymo1Hjwgu2hytvd8pVNqYCxxeNQ3a9ocoNlWSy3hXe4tfWUvmUdgChPzOoF/Cvz+aBDg==" />
+    </item>
+    <item>
       <title>Snippets 2.0.1</title>
       <pubDate>Tue, 08 Dec 2026 20:01:58 GMT</pubDate>
       <sparkle:version>462</sparkle:version>
