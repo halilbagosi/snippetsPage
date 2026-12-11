@@ -5,6 +5,21 @@
     <link>https://snippets.halilbagosi.com/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Snippets 2.0.4</title>
+      <pubDate>Fri, 11 Dec 2026 11:04:43 GMT</pubDate>
+      <sparkle:version>501</sparkle:version>
+      <sparkle:shortVersionString>2.0.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;CSS snippets preview against elements built from their own classes, instead of a generic heading and button&lt;/li&gt;
+&lt;li&gt;AI agents can connect snippets: saving code that relies on helpers saves each helper as its own snippet and connects it&lt;/li&gt;
+&lt;li&gt;Keywords, strings and types are easier to read in light mode&lt;/li&gt;
+&lt;li&gt;A web preview stays sharp while its card expands or collapses, without a stale frame in the corner&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/halilbagosi/snippetsPage/releases/download/v2.0.4/Snippets.dmg" length="30509887" type="application/octet-stream" sparkle:edSignature="X1L+sxDS3zgpxzvL31v1UodSJvh1lLgBpARNiX9407sIDXdeHoQYmHFx8yujYntsxgttbzlKEN0P89v3j6RDAg==" />
+    </item>
+    <item>
       <title>Snippets 2.0.3</title>
       <pubDate>Thu, 10 Dec 2026 21:32:46 GMT</pubDate>
       <sparkle:version>483</sparkle:version>

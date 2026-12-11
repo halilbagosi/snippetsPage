@@ -356,10 +356,155 @@
   function cssDocument(code, markup, appearance, runtime, bootstrap) {
     markup = markup || "";
     if (markup === "" && containsMarkup(code)) return htmlDocument(code, appearance, "", "", "", false, runtime, bootstrap);
-    var demoMarkup = '<div class="demo">\n  <h2>Heading</h2>\n  <p>Paragraph with a <a href="#">link</a> and <code>code</code>.</p>\n  <button>Button</button>\n  <div class="card box item">.card .box .item</div>\n</div>';
+    var demoMarkup = synthesizedMarkup(code);
+    if (demoMarkup === null) demoMarkup = '<div class="demo">\n  <h2>Heading</h2>\n  <p>Paragraph with a <a href="#">link</a> and <code>code</code>.</p>\n  <button>Button</button>\n  <div class="card box item">.card .box .item</div>\n</div>';
     var bootstrapJS = runtime ? bootstrapScript(runtime, bootstrap) : "";
     var body = (markup === "" ? demoMarkup : markup) + "\n" + styleTag(code) + "\n" + bootstrapJS;
     return skeleton(appearance, body, "", runtime ? bootstrapStyle(runtime, bootstrap) : "");
+  }
+
+  // CSS markup synthesis — mirrors WebPreviewHTMLBuilder.synthesizedMarkup.
+
+  var CSS_KNOWN_TAGS = ["div", "span", "p", "a", "button", "h1", "h2", "h3", "h4", "h5", "h6",
+    "ul", "ol", "li", "input", "label", "img", "nav", "header", "footer",
+    "section", "article", "main", "aside", "form", "textarea", "select",
+    "table", "tr", "td", "th", "strong", "em", "small", "code", "pre",
+    "blockquote", "figure", "svg", "canvas", "hr"];
+  var CSS_VOID_TAGS = ["input", "img", "hr"];
+
+  function cssNode(tag, classes, parent) {
+    return { tag: tag, classes: classes, parent: parent, children: [],
+      key: (tag || "") + classes.map(function (c) { return "." + c; }).join("") };
+  }
+
+  function synthesizedMarkup(code) {
+    var scrubbed = code.replace(/\/\*[\s\S]*?\*\//g, "");
+    scrubbed = scrubbed.replace(/"[^"\n]*"|'[^'\n]*'/g, "");
+
+    var preludes = [];
+    var buffer = "";
+    for (var i = 0; i < scrubbed.length; i++) {
+      var ch = scrubbed[i];
+      if (ch === "{") { preludes.push(buffer); buffer = ""; }
+      else if (ch === "}" || ch === ";") buffer = "";
+      else buffer += ch;
+    }
+
+    var root = cssNode(null, [], null);
+    var sawClass = false;
+    preludes.forEach(function (prelude) {
+      var trimmed = prelude.replace(/^[ \t\n\r\f]+|[ \t\n\r\f]+$/g, "");
+      if (trimmed.charAt(0) === "@") return;
+      trimmed.split(",").forEach(function (selector) {
+        var s = selector.replace(/:{1,2}[A-Za-z-]+(\([^)]*\))?/g, "");
+        s = s.replace(/\[[^\]]*\]/g, "");
+        s = s.replace(/([>+~])/g, " $1 ");
+        var tokens = s.split(/[ \t\n\r\f]/).filter(function (t) { return t !== ""; });
+
+        var last = null;
+        var sibling = false;
+        tokens.forEach(function (token) {
+          if (token === ">") { sibling = false; return; }
+          if (token === "+" || token === "~") { sibling = true; return; }
+          var tagMatch = /^([A-Za-z][A-Za-z0-9-]*)/.exec(token);
+          var tagName = tagMatch ? tagMatch[1].toLowerCase() : null;
+          var tag = tagName !== null && CSS_KNOWN_TAGS.indexOf(tagName) >= 0 ? tagName : null;
+          var classes = [];
+          var re = /\.(-?[A-Za-z_][A-Za-z0-9_-]*)/g, m;
+          while ((m = re.exec(token)) !== null) classes.push(m[1]);
+          if (tag === null && classes.length === 0) return;
+          if (classes.length > 0) sawClass = true;
+
+          var target = sibling && last ? (last.parent || root) : (last || root);
+          if (target.tag !== null && CSS_VOID_TAGS.indexOf(target.tag) >= 0) target = target.parent || root;
+          var probe = cssNode(tag, classes, target);
+          var node = null;
+          for (var k = 0; k < target.children.length; k++) {
+            if (target.children[k].key === probe.key) { node = target.children[k]; break; }
+          }
+          if (node === null) { target.children.push(probe); node = probe; }
+          last = node;
+          sibling = false;
+        });
+      });
+    });
+    if (!sawClass) return null;
+
+    // BEM: a top-level `.block__element` belongs inside `.block`.
+    root.children.slice().forEach(function (node) {
+      if (node.tag !== null || node.classes.length !== 1) return;
+      var at = node.classes[0].indexOf("__");
+      if (at < 0) return;
+      var block = node.classes[0].slice(0, at);
+      var host = null;
+      for (var h = 0; h < root.children.length; h++) {
+        var c = root.children[h];
+        if (c !== node && c.classes.length > 0 && c.classes[0] === block) { host = c; break; }
+      }
+      if (host === null) return;
+      root.children.splice(root.children.indexOf(node), 1);
+      var dup = host.children.some(function (k) { return k.key === node.key; });
+      if (!dup) { node.parent = host; host.children.push(node); }
+    });
+
+    var deeperKeys = {};
+    function collect(node) {
+      node.children.forEach(function (child) { deeperKeys[child.key] = true; collect(child); });
+    }
+    root.children.forEach(collect);
+    var tops = root.children.filter(function (n) { return !(n.children.length === 0 && deeperKeys[n.key]); });
+
+    var lines = [];
+    tops.forEach(function (top) { renderCSSNode(top, 0, lines); });
+    return lines.join("\n");
+  }
+
+  function renderCSSNode(node, depth, lines) {
+    var indent = new Array(depth + 1).join("  ");
+    var tag = node.tag || inferredTag(node.classes);
+    var attrs = node.classes.length === 0 ? "" : ' class="' + node.classes.join(" ") + '"';
+    if (tag === "a") attrs += ' href="#"';
+    if (tag === "img") attrs += ' alt=""';
+    if (CSS_VOID_TAGS.indexOf(tag) >= 0) { lines.push(indent + "<" + tag + attrs + ">"); return; }
+    if (node.children.length === 0) {
+      lines.push(indent + "<" + tag + attrs + ">" + leafText(tag, node.classes) + "</" + tag + ">");
+      return;
+    }
+    lines.push(indent + "<" + tag + attrs + ">");
+    node.children.forEach(function (child) { renderCSSNode(child, depth + 1, lines); });
+    lines.push(indent + "</" + tag + ">");
+  }
+
+  function inferredTag(classes) {
+    function any(re) { return classes.some(function (c) { return re.test(c); }); }
+    if (any(/(^|[-_])(btn|button)($|[-_])/i)) return "button";
+    if (any(/(^|[-_])link($|[-_])/i)) return "a";
+    return "div";
+  }
+
+  function leafText(tag, classes) {
+    var named = classes.length > 0 ? humanizedClass(classes[0]) : null;
+    switch (tag) {
+      case "h1": case "h2": case "h3": case "h4": case "h5": case "h6": return "Heading";
+      case "p": return "Paragraph text";
+      case "button": return named !== null ? named : "Button";
+      case "a": return named !== null ? named : "Link";
+      case "li": return named !== null ? named : "Item";
+      case "label": return named !== null ? named : "Label";
+      case "span": case "strong": case "em": case "small": case "code": case "td": case "th": case "blockquote":
+        return named !== null ? named : "Text";
+      case "div":
+        var textual = /(^|[-_])(title|heading|headline|text|label|subtitle|caption|desc|description|badge|tag|chip|name|price)($|[-_])/i;
+        if (classes.some(function (c) { return textual.test(c); })) return named !== null ? named : "";
+        return "";
+      default: return "";
+    }
+  }
+
+  function humanizedClass(name) {
+    var joined = name.split(/[-_]/).filter(function (w) { return w !== ""; }).join(" ");
+    if (joined === "") return name;
+    return joined.charAt(0).toUpperCase() + joined.slice(1);
   }
 
   function containsMarkup(code) {
