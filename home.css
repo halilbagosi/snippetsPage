@@ -150,10 +150,11 @@
   background: var(--code-bg);
 }
 /* A clip that is itself a window: the frame takes the window's own corner
-   radius (16px on the 1520px capture), so no corner of the frame shows past
-   the window's. Container units keep it in proportion at any width. */
+   radius (16pt, 20px on the 1520px capture, plus 1px for its antialiased
+   edge), so none of the desktop behind the window shows in the frame's
+   corners. Container units keep it in proportion at any width. */
 .feature-media { container-type: inline-size; }
-.media-window { border-radius: calc(16 / 1520 * 100cqw); }
+.media-window { border-radius: calc(21 / 1520 * 100cqw); }
 
 .media-frame video,
 .media-frame img {
