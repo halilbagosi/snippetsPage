@@ -5,6 +5,18 @@
     <link>https://snippets.halilbagosi.com/appcast.xml</link>
     <language>en</language>
     <item>
+      <title>Snippets 2.0.5</title>
+      <pubDate>Fri, 11 Dec 2026 12:09:31 GMT</pubDate>
+      <sparkle:version>512</sparkle:version>
+      <sparkle:shortVersionString>2.0.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description>&lt;ul&gt;
+&lt;li&gt;Onboarding's Live Previews and Tweak It Live pages show a Metal shader with editable parameters, matching the website&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      <enclosure url="https://github.com/halilbagosi/snippetsPage/releases/download/v2.0.5/Snippets.dmg" length="38855692" type="application/octet-stream" sparkle:edSignature="qFwWqQ/YzkzNKcMMeldhQP5Wgf6151GPDqNuH2eHX8R5wP/o7iT5aH7iK15SkuKiWl7bebTrlK9tO0ObEIg4Dw==" />
+    </item>
+    <item>
       <title>Snippets 2.0.4</title>
       <pubDate>Fri, 11 Dec 2026 11:04:43 GMT</pubDate>
       <sparkle:version>501</sparkle:version>
