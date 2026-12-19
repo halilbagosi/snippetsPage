@@ -207,7 +207,7 @@
    panel as its own layer, cut from captures taken on the same screen, so it
    sits exactly where macOS drew it and its frosted glass matches what is
    behind it. Coordinates are fractions of the 1100px square crop:
-   panel 680×840 at (222, 74); scissors centred at (562, 33).
+   panel 720×880 at (202, 74); scissors centred at (562, 33).
 
    The panel springs open from the scissors when the card arrives, and the
    scissors toggle it, like the real status item. The scene fades out at the
@@ -269,9 +269,9 @@
 
 .desk-panel {
   position: absolute;
-  left: calc(222 / 1100 * 100%);
+  left: calc(202 / 1100 * 100%);
   top: calc(74 / 1100 * 100%);
-  width: calc(680 / 1100 * 100%);
+  width: calc(720 / 1100 * 100%);
   /* Grows out of the status item above it: the scissors sit at the panel's
      horizontal centre, just over its top edge. */
   transform-origin: 50% -4%;
